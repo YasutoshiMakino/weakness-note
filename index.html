@@ -1,0 +1,1205 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24577e"><title>弱点克服ノート</title><link rel="manifest" href="manifest.webmanifest"><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#203040;font:17px/1.65 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:16px}h1{font-size:25px;margin:0}h2{font-size:22px}small{color:#526475}section{background:white;padding:18px;border-radius:15px;margin:14px 0;box-shadow:0 2px 9px #0001}label{display:block;margin:12px 0 4px;font-weight:bold}select,input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #bac9d3;width:100%;background:white;color:inherit}button{cursor:pointer;background:#24577e;color:white;border:0;font-weight:bold;margin-top:10px;min-height:48px}button.alt{background:#e7edf3;color:#24577e}button.bad{background:#a94442}button.good{background:#24784c}button:disabled{opacity:.5} .row{display:flex;gap:10px}.row>*{flex:1}#q{font-size:24px;font-weight:700;white-space:pre-wrap;margin:20px 0}#answer{font-size:26px;font-weight:700;white-space:pre-wrap}progress{width:100%;height:12px} [hidden]{display:none!important} .note{font-size:15px;color:#48596b} .item{border-bottom:1px solid #ddd;padding:10px 0} .correct{color:#24784c}.wrong{color:#a94442} </style></head><body><main><h1>弱点克服ノート</h1><small id="version">v1 · ノート10ページ</small><section id="menu"><label for="subject">教科</label><select id="subject"></select><label for="cat">ジャンル</label><select id="cat"></select><label for="size">出題数</label><select id="size"><option value="15">ランダム15問</option><option value="30">ランダム30問</option><option value="0">全問ランダム</option></select><p id="count"></p><button id="start">学習開始</button><button class="alt" id="review">不正解だけ復習</button><button class="alt" id="resume" hidden>途中から再開</button><button class="alt" id="browse">問題一覧を確認</button><p class="note">漢字は紙に書いて自己採点。年号・数値は自動採点。学習履歴はこの端末に保存します。</p></section><section id="quiz" hidden><small id="status"></small><progress id="progress"></progress><p id="tag" class="note"></p><div id="q"></div><form id="numform" hidden><input id="num" inputmode="numeric" autocomplete="off" placeholder="数字を入力"><button>答え合わせ</button></form><button id="reveal">答えを見る</button><button class="alt" id="skip">わからない</button><div id="result" hidden><p id="mark"></p><div id="answer"></div><p id="note" class="note"></p><div id="self" class="row"><button class="bad" id="wrong">× 不正解</button><button class="good" id="right">○ 正解</button></div><button id="next" hidden>次の問題</button></div><button class="alt" id="home">中断してメニューへ</button></section><section id="summary" hidden><h2 id="score"></h2><div id="missed"></div><button id="retry">今回の不正解を復習</button><button class="alt" id="back">メニューへ</button></section><section id="listing" hidden><h2>問題一覧</h2><div id="list"></div><button class="alt" id="back2">メニューへ</button></section></main><script id="embedded" type="application/json">[
+  {
+    "id": "n1-001",
+    "page": 1,
+    "subject": "社会",
+    "category": "地理",
+    "question": "佐田岬半島がある都道府県は？",
+    "answer": "愛媛県",
+    "note": "ノートの愛知県は誤記と判断。四国の西端に伸びる半島。",
+    "numeric": false
+  },
+  {
+    "id": "n1-002",
+    "page": 1,
+    "subject": "社会",
+    "category": "地理",
+    "question": "木曽川や揖斐川が流れ込み、知多半島の西にある湾は？",
+    "answer": "伊勢湾",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-003",
+    "page": 1,
+    "subject": "社会",
+    "category": "地理",
+    "question": "豊後水道の東側にあり、真珠やブリの養殖が盛んな海は？",
+    "answer": "宇和海",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-004",
+    "page": 1,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "いなわしろこ",
+    "answer": "猪苗代湖",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-005",
+    "page": 1,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "ちゅうぜんじこ",
+    "answer": "中禅寺湖",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-006",
+    "page": 1,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "おがはんとう",
+    "answer": "男鹿半島",
+    "note": "ノートの「渡鹿」は誤記と判断。",
+    "numeric": false
+  },
+  {
+    "id": "n1-007",
+    "page": 1,
+    "subject": "社会",
+    "category": "地理",
+    "question": "秋田県の日本海側に突き出た半島は？",
+    "answer": "男鹿半島",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-008",
+    "page": 1,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "するがわん",
+    "answer": "駿河湾",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-009",
+    "page": 1,
+    "subject": "社会",
+    "category": "地理",
+    "question": "北海道と本州の間にある海峡は？",
+    "answer": "津軽海峡",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-010",
+    "page": 1,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "しゅうい（拾い集めること）",
+    "answer": "拾遺",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-011",
+    "page": 1,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "りっきょう（道路などをまたぐ橋）",
+    "answer": "陸橋",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-012",
+    "page": 1,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "ぐんしゅく（軍備を縮小すること）",
+    "answer": "軍縮",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-013",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "落ち葉などを分解する土壌動物の例としてノートにあるダニは？",
+    "answer": "ササラダニ",
+    "note": "有機物の細片化などを通じて分解に関わる。",
+    "numeric": false
+  },
+  {
+    "id": "n1-014",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "イモリは何類？",
+    "answer": "両生類",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-015",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ヤマネは何類？",
+    "answer": "哺乳類",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-016",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ヤモリは何類？",
+    "answer": "爬虫類",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-017",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ウリ科の花は単性花と両性花のどちら？",
+    "answer": "単性花",
+    "note": "代表例のキュウリやカボチャ。",
+    "numeric": false
+  },
+  {
+    "id": "n1-018",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "マツとイチョウには雄花と雌花の区別があるか？",
+    "answer": "ある",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-019",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "銀杏ができるのはイチョウの雄株・雌株のどちら？",
+    "answer": "雌株",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-020",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "トウモロコシの花は単性花と両性花のどちら？",
+    "answer": "単性花",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-021",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "秋に葉を落とす樹木を何という？",
+    "answer": "落葉樹",
+    "note": "紅葉することだけでは落葉樹と断定できない。",
+    "numeric": false
+  },
+  {
+    "id": "n1-022",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "アカマツは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・常緑針葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-023",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "クロマツは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・常緑針葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-024",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "クヌギは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・落葉広葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-025",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ケヤキは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・落葉広葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-026",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "コナラは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・落葉広葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-027",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "カラマツは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陽樹・落葉針葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-028",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "カシ・シイは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陰樹・常緑広葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-029",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "モミ・スギ・ヒノキはノートの分類ではどのタイプ？",
+    "answer": "陰樹・常緑針葉樹",
+    "note": "陽樹・陰樹の区分は成長段階などによっても異なる。",
+    "numeric": false
+  },
+  {
+    "id": "n1-030",
+    "page": 2,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ブナは陽樹・陰樹、常緑・落葉、広葉・針葉のどれ？",
+    "answer": "陰樹・落葉広葉樹",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-031",
+    "page": 3,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ハクサイは何科？",
+    "answer": "アブラナ科",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-032",
+    "page": 3,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ブロッコリーは何科？",
+    "answer": "アブラナ科",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-033",
+    "page": 3,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ニンジンは何科？",
+    "answer": "セリ科",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-034",
+    "page": 3,
+    "subject": "理科",
+    "category": "生物",
+    "question": "ゴボウは何科？",
+    "answer": "キク科",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-035",
+    "page": 3,
+    "subject": "国語",
+    "category": "語句",
+    "question": "問題にせず無視することを何という？",
+    "answer": "度外視",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-036",
+    "page": 3,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「淘汰される」の意味は？",
+    "answer": "選別され、取り除かれること",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-037",
+    "page": 3,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「含蓄がある」の意味は？",
+    "answer": "奥深い意味や内容があること",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-038",
+    "page": 3,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「つまはじき」の意味は？",
+    "answer": "仲間外れにすること",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-039",
+    "page": 3,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「了見」の意味は？",
+    "answer": "考え・心づもり",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-040",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "とうきょうだいくうしゅう",
+    "answer": "東京大空襲",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-041",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "こうそ（第一審の判決に不服を申し立てる）",
+    "answer": "控訴",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-042",
+    "page": 4,
+    "subject": "社会",
+    "category": "地理",
+    "question": "ノートにある一次エネルギー供給割合の上位3種類は？",
+    "answer": "石油・石炭・天然ガス",
+    "note": "資料の年・対象地域が不明。順位を現時点の統計とはみなさない。",
+    "numeric": false
+  },
+  {
+    "id": "n1-043",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "とっとりさきゅう",
+    "answer": "鳥取砂丘",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-044",
+    "page": 4,
+    "subject": "社会",
+    "category": "地理",
+    "question": "山口県で石油化学工業が盛んな都市としてノートにあるのは？",
+    "answer": "周南市",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-045",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "憲法調査のためヨーロッパに派遣された人物は？",
+    "answer": "伊藤博文",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-046",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "立憲改進党を結成した人物は？",
+    "answer": "大隈重信",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-047",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "大日本帝国憲法が発布された年月日は？",
+    "answer": "1889年2月11日",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-048",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "ごかじょうのごせいもん",
+    "answer": "五箇条の御誓文",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-049",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "ごりょうかく",
+    "answer": "五稜郭",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-050",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "薩摩藩・長州藩など一部の藩の出身者が中心となった政治を何という？",
+    "answer": "藩閥政治",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-051",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "大正デモクラシーの時期に民本主義を唱えた人物は？",
+    "answer": "吉野作造",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-052",
+    "page": 4,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "満州事変の発端となった事件は？",
+    "answer": "柳条湖事件",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-053",
+    "page": 4,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "りゅうじょうこじけん",
+    "answer": "柳条湖事件",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-054",
+    "page": 5,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "日中戦争の発端となった事件は？",
+    "answer": "盧溝橋事件",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-055",
+    "page": 5,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "ろこうきょうじけん",
+    "answer": "盧溝橋事件",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-056",
+    "page": 5,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "1940年、既成政党の解散後に成立した組織は？",
+    "answer": "大政翼賛会",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-057",
+    "page": 5,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "たいせいよくさんかい",
+    "answer": "大政翼賛会",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-058",
+    "page": 5,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "戦後、日本の民主化政策を進めた連合国軍総司令部の略称は？",
+    "answer": "GHQ",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-059",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "阪神・淡路大震災が発生した年は？",
+    "answer": "1995",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-060",
+    "page": 5,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "いぬかいつよし",
+    "answer": "犬養毅",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-061",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "南北朝の統一は何年？",
+    "answer": "1392",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-062",
+    "page": 5,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "わこう",
+    "answer": "倭寇",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-063",
+    "page": 5,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "こうくり",
+    "answer": "高句麗",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-064",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "享保の改革が始まった年は？",
+    "answer": "1716",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-065",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "寛政の改革が始まった年は？",
+    "answer": "1787",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-066",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "天保の改革が始まった年は？",
+    "answer": "1841",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-067",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "薩長同盟が結ばれた年は？",
+    "answer": "1866",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-068",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "第1回帝国議会が開かれた年は？",
+    "answer": "1890",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-069",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "八幡製鉄所が操業を開始した年は？",
+    "answer": "1901",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-070",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "米騒動が起きた年は？",
+    "answer": "1918",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-071",
+    "page": 5,
+    "subject": "社会",
+    "category": "年号",
+    "question": "太平洋戦争が始まった年は？",
+    "answer": "1941",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-072",
+    "page": 6,
+    "subject": "社会",
+    "category": "年号",
+    "question": "樺太・千島交換条約が結ばれた年は？",
+    "answer": "1875",
+    "note": "",
+    "numeric": true
+  },
+  {
+    "id": "n1-073",
+    "page": 6,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "農民の生活を厳しく取り締まる内容で知られる御触書は？",
+    "answer": "慶安の御触書",
+    "note": "幕府が慶安年間に全国へ発布したとする従来説には異論がある。",
+    "numeric": false
+  },
+  {
+    "id": "n1-074",
+    "page": 6,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "とうみ（穀物を風で選別する農具）",
+    "answer": "唐箕",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-075",
+    "page": 6,
+    "subject": "社会",
+    "category": "公民",
+    "question": "『法の精神』を書いた人物は？",
+    "answer": "モンテスキュー",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-076",
+    "page": 6,
+    "subject": "社会",
+    "category": "公民",
+    "question": "ノートにある衆議院の小選挙区・比例代表の議席数は？",
+    "answer": "289・176",
+    "note": "ノート記載値。制度改正に注意。",
+    "numeric": false
+  },
+  {
+    "id": "n1-077",
+    "page": 6,
+    "subject": "社会",
+    "category": "公民",
+    "question": "ノートにある参議院の選挙区・比例代表の1回の通常選挙の議席数は？",
+    "answer": "74・50",
+    "note": "合計124。半数改選分であり総定数ではない。",
+    "numeric": false
+  },
+  {
+    "id": "n1-078",
+    "page": 6,
+    "subject": "社会",
+    "category": "公民",
+    "question": "臨時国会の召集を要求できるのは、いずれかの議院の総議員の何分のいくつ以上？",
+    "answer": "4分の1",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-079",
+    "page": 6,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "げんてんかいき",
+    "answer": "原点回帰",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-080",
+    "page": 6,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "意見をことにする（ことを漢字で）",
+    "answer": "異",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-081",
+    "page": 6,
+    "subject": "国語",
+    "category": "語句",
+    "question": "工事を始める際に行う式を何という？",
+    "answer": "起工式",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-082",
+    "page": 6,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「英断」の意味は？",
+    "answer": "優れた決断",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-083",
+    "page": 6,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「床に就く」の意味は？",
+    "answer": "寝るために床に入ること",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-084",
+    "page": 6,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "てきかく（資格・条件にかなうこと）",
+    "answer": "適格",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-085",
+    "page": 6,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "こうじゅつ（口で述べること）",
+    "answer": "口述",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-086",
+    "page": 7,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "しげん（非常にすぐれた言葉）",
+    "answer": "至言",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-087",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「まことしやかに」の意味は？",
+    "answer": "いかにも本当らしく",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-088",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「とりとめもない」の意味は？",
+    "answer": "まとまりがない、要点がはっきりしない",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-089",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「いけしゃあしゃあと」の意味は？",
+    "answer": "恥じる様子もなく平然としているさま",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-090",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「無下に断る」の意味は？",
+    "answer": "冷たく、そっけなく断る",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-091",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「得も言われぬ」の意味は？",
+    "answer": "言葉では言い表せないほどすばらしい",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-092",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「遅きに失する」の意味は？",
+    "answer": "時機を逃して遅すぎる",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-093",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "「内蔵」の意味は？",
+    "answer": "内部に備え持つこと",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-094",
+    "page": 7,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "しょたい（一緒に生活する単位）",
+    "answer": "所帯",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-095",
+    "page": 7,
+    "subject": "国語",
+    "category": "漢字",
+    "question": "スクリーンに映像をうつす（うつすを漢字で）",
+    "answer": "映す",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-096",
+    "page": 7,
+    "subject": "国語",
+    "category": "語句",
+    "question": "勝敗を判定することを表す「軍配」を使った慣用句は？",
+    "answer": "軍配を上げる",
+    "note": "勝者側については「軍配が上がる」。",
+    "numeric": false
+  },
+  {
+    "id": "n1-097",
+    "page": 8,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "松尾芭蕉の『おくのほそ道』は何文化？",
+    "answer": "元禄文化",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-098",
+    "page": 8,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "葛飾北斎の『富嶽三十六景』は何文化？",
+    "answer": "化政文化",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-099",
+    "page": 8,
+    "subject": "社会",
+    "category": "歴史",
+    "question": "明治政府が土地の価格を基準に税を納めさせた改革は？",
+    "answer": "地租改正",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-100",
+    "page": 8,
+    "subject": "理科",
+    "category": "生物",
+    "question": "葉の表面にある気体の出入り口は？",
+    "answer": "気孔",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-101",
+    "page": 8,
+    "subject": "理科",
+    "category": "生物",
+    "question": "晴れて気温が高い日と雨で暗い日では、一般に蒸散が盛んなのは？",
+    "answer": "晴れて気温が高い日",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-102",
+    "page": 8,
+    "subject": "理科",
+    "category": "地学",
+    "question": "空気中の水蒸気量が一定のまま気温が上がると、湿度はどうなる？",
+    "answer": "下がる",
+    "note": "飽和水蒸気量が増えるため。",
+    "numeric": false
+  },
+  {
+    "id": "n1-103",
+    "page": 8,
+    "subject": "理科",
+    "category": "化学",
+    "question": "ドライアイスは何という物質の固体？",
+    "answer": "二酸化炭素",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-104",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "凸レンズに光軸と平行な光を入れたとき、光が集まる点は？",
+    "answer": "焦点",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-105",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "レンズの中心から焦点までの距離は？",
+    "answer": "焦点距離",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-106",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "同じ材質・直径で、より強く湾曲した凸レンズの焦点距離は一般にどうなる？",
+    "answer": "短くなる",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-107",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "近視では遠くの物体の像が網膜の前・後のどちらにできる？",
+    "answer": "前",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-108",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "近視の矯正に用いるレンズは？",
+    "answer": "凹レンズ",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-109",
+    "page": 8,
+    "subject": "理科",
+    "category": "物理",
+    "question": "遠視では調節をしないとき、遠くの物体の像は網膜の前・後のどちらにできる？",
+    "answer": "後ろ",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-110",
+    "page": 9,
+    "subject": "理科",
+    "category": "物理",
+    "question": "水から空気へ進む光が境界面ですべて反射する現象は？",
+    "answer": "全反射",
+    "note": "入射角が臨界角より大きいとき。",
+    "numeric": false
+  },
+  {
+    "id": "n1-111",
+    "page": 9,
+    "subject": "理科",
+    "category": "物理",
+    "question": "空気中の平行な面を持つガラス板を通過した光は、入射光とどのような関係になる？",
+    "answer": "平行",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-112",
+    "page": 9,
+    "subject": "理科",
+    "category": "物理",
+    "question": "100g重の力で10cm動かす仕事と同じ仕事を、50g重の力で行うと何cm動かす？",
+    "answer": "20",
+    "note": "cm。摩擦などを無視。",
+    "numeric": true
+  },
+  {
+    "id": "n1-113",
+    "page": 9,
+    "subject": "理科",
+    "category": "物理",
+    "question": "滑車自体が60g重で、左右同じ張力の糸が下に引く。軸を上向き120g重で支えるとき、片側の張力は何g重？",
+    "answer": "30",
+    "note": "120＝60＋2T",
+    "numeric": true
+  },
+  {
+    "id": "n1-114",
+    "page": 9,
+    "subject": "理科",
+    "category": "物理",
+    "question": "60g重の力で12cm動かす仕事と同じ仕事を30g重で行うと何cm？",
+    "answer": "24",
+    "note": "cm。仕事の原理。",
+    "numeric": true
+  },
+  {
+    "id": "n1-115",
+    "page": 10,
+    "subject": "国語",
+    "category": "文学",
+    "question": "『風の又三郎』の作者は？",
+    "answer": "宮沢賢治",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-116",
+    "page": 10,
+    "subject": "社会",
+    "category": "漢字",
+    "question": "しがけん",
+    "answer": "滋賀県",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-117",
+    "page": 10,
+    "subject": "社会",
+    "category": "地理",
+    "question": "島根県にある銀山の世界遺産は？",
+    "answer": "石見銀山遺跡",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-118",
+    "page": 10,
+    "subject": "社会",
+    "category": "地理",
+    "question": "山形県の特産で、着物などの染料に使われる植物は？",
+    "answer": "紅花",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-119",
+    "page": 10,
+    "subject": "社会",
+    "category": "地理",
+    "question": "沖縄の海岸付近によく見られるサンゴが作る地形は？",
+    "answer": "サンゴ礁",
+    "note": "",
+    "numeric": false
+  },
+  {
+    "id": "n1-120",
+    "page": 10,
+    "subject": "社会",
+    "category": "地理",
+    "question": "沖縄で栽培・出荷が盛んな花としてノートにあるものは？",
+    "answer": "キク",
+    "note": "全国順位は資料年が不明なため問わない。",
+    "numeric": false
+  }
+]</script><script>
+const $=id=>document.getElementById(id);let data=JSON.parse($('embedded').textContent),by={},state={missed:[],session:null},s=null;const key='weakness-notebook-v1';try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$('version').textContent='v1 · 保存不可（ブラウザ設定を確認）'}}function show(id){for(const k of ['menu','quiz','summary','listing'])$(k).hidden=k!==id}function options(el,arr){el.replaceChildren(...arr.map(([v,t])=>new Option(t,v)))}function pool(){return data.filter(d=>($('subject').value==='all'||d.subject===$('subject').value)&&($('cat').value==='all'||d.category===$('cat').value))}function count(){let p=pool(),n=p.filter(d=>state.missed.includes(d.id)).length;$('count').textContent=`対象 ${p.length}問 ／ 要復習 ${n}問`;$('start').disabled=!p.length;$('review').disabled=!n;$('resume').hidden=!state.session||state.session.i>=state.session.ids.length}function categories(){let p=data.filter(d=>$('subject').value==='all'||d.subject===$('subject').value);options($('cat'),[['all','全ジャンル'],...[...new Set(p.map(d=>d.category))].map(x=>[x,x])]);count()}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function begin(ids){if(!ids.length)return;if(state.session&&state.session.i<state.session.ids.length&&!confirm('途中の学習を終了し、新しいセットを開始しますか？'))return;s={ids:shuffle(ids),i:0,answers:[],phase:'question'};state.session=s;save();render()}function menu(){show('menu');count()}function current(){return by[s.ids[s.i]]}function render(){if(s.i>=s.ids.length){finish();return}show('quiz');let d=current();$('status').textContent=`第${s.i+1}問 / ${s.ids.length}問`;$('progress').max=s.ids.length;$('progress').value=s.i;$('tag').textContent=`${d.subject} ／ ${d.category} ／ ノート${d.page}ページ`;$('q').textContent=(d.category==='漢字'?'漢字で書きなさい：\n':'')+d.question;$('answer').textContent=d.answer+(d.category==='年号'?'年':'');$('note').textContent=d.note;$('num').value='';let phase=s.phase;$('numform').hidden=!d.numeric||phase!=='question';$('reveal').hidden=d.numeric||phase!=='question';$('skip').hidden=phase!=='question';$('result').hidden=phase==='question';$('self').hidden=phase!=='revealed';$('next').hidden=phase!=='graded';$('mark').textContent=phase==='graded'?(s.answers[s.answers.length-1].ok?'○ 正解':'× 不正解')+(s.answers[s.answers.length-1].entered?'　入力：'+s.answers[s.answers.length-1].entered:''):'';$('mark').className=phase==='graded'?(s.answers[s.answers.length-1].ok?'correct':'wrong'):''}function grade(ok,entered=''){if(s.phase==='graded')return;let d=current();s.answers.push({id:d.id,ok,entered});state.missed=state.missed.filter(x=>x!==d.id);if(!ok)state.missed.push(d.id);s.phase='graded';save();render()}function finish(){show('summary');let missed=s.answers.filter(a=>!a.ok);$('score').textContent=`${s.answers.length-missed.length} / ${s.answers.length} 問正解`;$('missed').replaceChildren(...missed.map(a=>item(by[a.id],a.entered)));$('retry').disabled=!missed.length;state.session=null;save()}function item(d,entered=''){let el=document.createElement('div');el.className='item';el.textContent=`${d.question} → ${d.answer}${entered?'（入力：'+entered+'）':''}${d.note?' ／ '+d.note:''}`;return el}function init(){by=Object.fromEntries(data.map(d=>[d.id,d]));options($('subject'),[['all','全教科'],...[...new Set(data.map(d=>d.subject))].map(x=>[x,x])]);categories();$('subject').onchange=categories;$('cat').onchange=count;$('start').onclick=()=>{let ids=shuffle(pool().map(d=>d.id));begin(ids.slice(0,Number($('size').value)||ids.length))};$('review').onclick=()=>begin(pool().filter(d=>state.missed.includes(d.id)).map(d=>d.id));$('resume').onclick=()=>{s=state.session;render()};$('reveal').onclick=()=>{s.phase='revealed';save();render()};$('skip').onclick=()=>grade(false);$('right').onclick=()=>grade(true);$('wrong').onclick=()=>grade(false);$('numform').onsubmit=e=>{e.preventDefault();let v=$('num').value.normalize('NFKC').trim();if(!/^\d+$/.test(v)){alert('数字を入力してください');return}grade(Number(v)===Number(current().answer),v)};$('next').onclick=()=>{s.i++;s.phase='question';save();render()};$('home').onclick=menu;$('back').onclick=menu;$('back2').onclick=menu;$('retry').onclick=()=>begin(s.answers.filter(a=>!a.ok).map(a=>a.id));$('browse').onclick=()=>{$('list').replaceChildren(...pool().map(d=>item(d)));show('listing')};menu()}async function load(){if(location.protocol.startsWith('http')){try{let r=await fetch('questions.json',{cache:'no-cache'});if(r.ok){let a=await r.json();if(Array.isArray(a)&&a.length)data=a}}catch(e){}}init();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}load();
+</script></body></html>
