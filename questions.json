@@ -724,7 +724,7 @@
     "page": 6,
     "subject": "社会",
     "category": "歴史",
-    "question": "農民の生活を厳しく取り締まる内容で知られる御触書は？",
+    "question": "農民の生活を厳しく取り締まる内容で知られる江戸時代の文書は？",
     "answer": "慶安の御触書",
     "note": "幕府が慶安年間に全国へ発布したとする従来説には異論がある。",
     "numeric": false
@@ -754,18 +754,18 @@
     "page": 6,
     "subject": "社会",
     "category": "公民",
-    "question": "衆議院の総定数が465人の場合、小選挙区289人を除いた比例代表の議席数は？",
-    "answer": "176",
+    "question": "衆議院の総定数、小選挙区の議席数，比例代表の議席数はそれぞれ？",
+    "answer": "465, 289, 176",
     "note": "289＋176＝465。議席数は制度改正で変わることがある。",
-    "numeric": true
+    "numeric": false
   },
   {
     "id": "n1-077",
     "page": 6,
     "subject": "社会",
     "category": "公民",
-    "question": "参議院の総定数が248人、比例代表の総定数が100人の場合、通常選挙で改選される選挙区・比例代表の議席数は？",
-    "answer": "74・50",
+    "question": "参議院の総定数と、通常選挙で改選される選挙区・比例代表の議席数は？",
+    "answer": "248, 74, 50",
     "note": "選挙区148人、比例代表100人の半数を改選する。",
     "numeric": false
   },
@@ -1175,7 +1175,7 @@
     "page": 10,
     "subject": "社会",
     "category": "地理",
-    "question": "島根県にある銀山の世界遺産は？",
+    "question": "島根県にある世界遺産は？",
     "answer": "石見銀山遺跡",
     "note": "",
     "numeric": false
@@ -1195,7 +1195,7 @@
     "page": 10,
     "subject": "社会",
     "category": "地理",
-    "question": "沖縄の海岸付近によく見られるサンゴが作る地形は？",
+    "question": "沖縄の海岸付近によく見られる地形は？",
     "answer": "サンゴ礁",
     "note": "",
     "numeric": false
@@ -1497,9 +1497,9 @@
     "page": 13,
     "subject": "社会",
     "category": "地理",
-    "question": "高知県を流れ、土佐湾に注ぐ川で、「仁淀ブルー」と呼ばれる清流で知られるのは？",
+    "question": "四国山地から高知県を流れて土佐湾に注ぐ清流は？",
     "answer": "仁淀川",
-    "note": "四国山地から高知県を流れて土佐湾に注ぐ。",
+    "note": "「仁淀ブルー」と呼ばれる",
     "numeric": false
   },
   {
@@ -1567,7 +1567,7 @@
     "page": 14,
     "subject": "社会",
     "category": "地理",
-    "question": "越後平野があり、国内の原油産出が盛んな日本海側の県は？",
+    "question": "国内の原油産出が盛んな県は？",
     "answer": "新潟県",
     "note": "産出順位は統計年度が不明なので問わない。",
     "numeric": false
@@ -1878,7 +1878,7 @@
     "subject": "社会",
     "category": "歴史",
     "question": "平安時代の貴族男性の代表的な正装は？",
-    "answer": "束帯",
+    "answer": "束帯（そくたい）",
     "note": "",
     "numeric": false
   },
@@ -1897,8 +1897,8 @@
     "page": 16,
     "subject": "社会",
     "category": "歴史",
-    "question": "北里柴三郎が確立に貢献した、破傷風の治療法は？",
-    "answer": "血清療法",
+    "question": "北里柴三郎が確立に貢献した治療法は何の病気？",
+    "answer": "破傷風（血清療法）",
     "note": "",
     "numeric": false
   },
@@ -2427,8 +2427,8 @@
     "page": 19,
     "subject": "社会",
     "category": "地理",
-    "question": "日本が小麦を多く輸入する国を3つ答えよ（順位は問わない）。",
-    "answer": "アメリカ・カナダ・オーストラリア",
+    "question": "日本が小麦を多く輸入する国を3つ答えよ。",
+    "answer": "１．カナダ・２．アメリカ・３．オーストラリア",
     "note": "",
     "numeric": false
   },
@@ -2627,7 +2627,7 @@
     "page": 21,
     "subject": "社会",
     "category": "漢字",
-    "question": "しがのしま（金印が発見された島）",
+    "question": "しかのしま（金印が発見された島）",
     "answer": "志賀島",
     "note": "",
     "numeric": false
@@ -2867,9 +2867,9 @@
     "page": 22,
     "subject": "理科",
     "category": "物理",
-    "question": "長さ10cm・断面積1mm²の電熱線に6Vをかけると500mA流れた。同じ材質の長さ50cm・断面積6mm²の線に4.5Vをかけると何mA？",
-    "answer": "450",
-    "note": "電流は断面積と電圧に比例し、長さに反比例。",
+    "question": "ある電熱線に電圧をかけると200mA流れた。同じ材質で、長さも断面積も2倍の電熱線に同じ電圧をかけると何mA流れる？",
+    "answer": "200",
+    "note": "長さ2倍で抵抗2倍、断面積2倍で抵抗半分。打ち消し合うので電流は同じ。"
     "numeric": true
   },
   {
@@ -2939,7 +2939,7 @@
     "category": "年号",
     "question": "サンフランシスコ平和条約が調印された年は？",
     "answer": "1951",
-    "note": "",
+    "note": "吉田茂",
     "numeric": false
   },
   {
@@ -2957,7 +2957,7 @@
     "page": 23,
     "subject": "社会",
     "category": "漢字",
-    "question": "ざいかくかいたい",
+    "question": "ざいばつかいたい",
     "answer": "財閥解体",
     "note": "",
     "numeric": false
@@ -2967,8 +2967,8 @@
     "page": 23,
     "subject": "社会",
     "category": "歴史",
-    "question": "1945年の選挙法改正で、男女とも何歳以上に選挙権が認められた？",
-    "answer": "20",
+    "question": "1945年の選挙法改正で、選挙権が認められたのは？",
+    "answer": "20歳以上の男女",
     "note": "現在の選挙権年齢は18歳以上。",
     "numeric": true
   },
@@ -2997,9 +2997,9 @@
     "page": 23,
     "subject": "社会",
     "category": "年号",
-    "question": "イラクがクウェートに侵攻し、湾岸危機が始まった年は？",
-    "answer": "1990",
-    "note": "湾岸戦争の多国籍軍による武力行使は1991年。",
+    "question": "イラクがクウェートに侵攻し、湾岸戦争が始まった年は？",
+    "answer": "1991",
+    "note": "湾岸戦争の多国籍軍による武力行使が1991年。",
     "numeric": true
   },
   {
@@ -3007,8 +3007,8 @@
     "page": 23,
     "subject": "社会",
     "category": "地理",
-    "question": "カシミール地方の領有をめぐり主に対立する2か国は？",
-    "answer": "インド・パキスタン",
+    "question": "カシミール地方の領有をめぐり主に対立する国はインドとどこ？",
+    "answer": "パキスタン",
     "note": "",
     "numeric": false
   },
@@ -3029,7 +3029,7 @@
     "category": "歴史",
     "question": "米騒動で寺内正毅内閣が倒れた後、本格的な政党内閣を組織した人物は？",
     "answer": "原敬",
-    "note": "",
+    "note": "平民宰相",
     "numeric": false
   },
   {
@@ -3267,7 +3267,7 @@
     "page": 24,
     "subject": "社会",
     "category": "公民",
-    "question": "納税額や性別などで選挙権を制限する選挙は？",
+    "question": "納税額や性別などで選挙権が決まってしまう選挙は？",
     "answer": "制限選挙",
     "note": "",
     "numeric": false
@@ -3387,8 +3387,8 @@
     "page": 25,
     "subject": "社会",
     "category": "地理",
-    "question": "BSEを日本語で何という？",
-    "answer": "牛海綿状脳症",
+    "question": "牛海綿状脳症を英語三文字で何という？",
+    "answer": "BSE",
     "note": "",
     "numeric": false
   },
@@ -3419,7 +3419,7 @@
     "category": "漢字",
     "question": "おやしお（千島海流の別名）",
     "answer": "親潮",
-    "note": "読みは「おやしお」。",
+    "note": "",
     "numeric": false
   },
   {
@@ -3517,7 +3517,7 @@
     "page": 25,
     "subject": "社会",
     "category": "歴史",
-    "question": "『平家物語』を琵琶の演奏に合わせて語り広めた人々は？",
+    "question": "『平家物語』を語り広めた人々は？",
     "answer": "琵琶法師",
     "note": "",
     "numeric": false
@@ -3637,9 +3637,9 @@
     "page": 26,
     "subject": "理科",
     "category": "物理",
-    "question": "摩擦を無視すると、同じ高さから斜面を転がり落ちる同じ形の球は、重さが違っても速さは同じか？",
-    "answer": "同じ",
-    "note": "斜面の角度ではなく落下した高さが同じとする。",
+    "question": "同じ高さから斜面を転がり落ちる同じ形の球の速さは，重さの影響を受ける？",
+    "answer": "受けない",
+    "note": "",
     "numeric": false
   },
   {
@@ -3737,7 +3737,7 @@
     "page": 26,
     "subject": "社会",
     "category": "地理",
-    "question": "北海道新幹線の新青森方面からの現在の終点（2026年時点）は？",
+    "question": "北海道新幹線の新青森方面からの現在の終点は？",
     "answer": "新函館北斗駅",
     "note": "",
     "numeric": false
@@ -3767,7 +3767,7 @@
     "page": 26,
     "subject": "社会",
     "category": "地理",
-    "question": "北陸新幹線の福井県側の終点（2026年時点）は？",
+    "question": "北陸新幹線の福井県側の終点は？",
     "answer": "敦賀駅",
     "note": "",
     "numeric": false
@@ -3897,8 +3897,8 @@
     "page": 27,
     "subject": "理科",
     "category": "生物",
-    "question": "イネ・トウモロコシ・マツ・ムギ・カキの種子は、養分を主に胚乳に蓄えるか？",
-    "answer": "蓄える（有胚乳種子）",
+    "question": "イネ・トウモロコシ・マツ・ムギ・カキの種子は、養分を主にどこに蓄える？",
+    "answer": "胚乳（有胚乳種子）",
     "note": "",
     "numeric": false
   },
@@ -4078,10 +4078,10 @@
     "page": 28,
     "subject": "社会",
     "category": "地理",
-    "question": "出雲・石見・隠岐の旧国に相当する都道府県は？",
-    "answer": "島根県",
+    "question": "島根県のの旧国を３つ",
+    "answer": "出雲・石見・隠岐",
     "note": "",
-    "numeric": false
+    "numeric": false　
   },
   {
     "id": "n7-12-012",
@@ -4158,7 +4158,7 @@
     "page": 29,
     "subject": "社会",
     "category": "地理",
-    "question": "鹿児島県の養殖が盛んな魚で、かば焼きにされる魚は？",
+    "question": "鹿児島県で養殖が盛んな魚は？",
     "answer": "ウナギ",
     "note": "",
     "numeric": false
@@ -4279,7 +4279,7 @@
     "subject": "理科",
     "category": "地学",
     "question": "月の昼と夜の表面温度の差が大きい理由を答えよ。",
-    "answer": "大気がほとんどなく、昼と夜が長く続くため",
+    "answer": "大気がほとんどなく、昼と夜が長く続くため（月では地球の30日かけて太陽が上り沈む）",
     "note": "",
     "numeric": false
   },
@@ -4309,7 +4309,7 @@
     "page": 30,
     "subject": "社会",
     "category": "地理",
-    "question": "経度が1度異なると、地方時は何分ずれる？",
+    "question": "経度が1度異なると、南中時刻は何分ずれる？",
     "answer": "4",
     "note": "",
     "numeric": true
@@ -4820,8 +4820,8 @@
     "page": 33,
     "subject": "理科",
     "category": "化学",
-    "question": "ガスバーナーを使う際、燃えやすい物を近くに置いてよいか？",
-    "answer": "置いてはいけない",
+    "question": "ガスバーナーを使う際、気をつけることは？",
+    "answer": "燃えやすい物を近くに置いてはいけない",
     "note": "",
     "numeric": false
   },
@@ -4960,8 +4960,8 @@
     "page": 33,
     "subject": "理科",
     "category": "化学",
-    "question": "水素を入れた試験管の口に火を近づけると、どんな音を立てて燃える？",
-    "answer": "ポンという音",
+    "question": "水素を入れた試験管の口に火を近づけるとどうなる？",
+    "answer": "ポンという音を立てて燃える",
     "note": "",
     "numeric": false
   },
@@ -5000,7 +5000,7 @@
     "page": 33,
     "subject": "社会",
     "category": "公民",
-    "question": "労働者の団結権などを保障し、労働組合の活動を定める法律は？",
+    "question": "労働者の団結権など労働三権を保障し、労働組合の活動を定める法律は？",
     "answer": "労働組合法",
     "note": "",
     "numeric": false
@@ -5170,7 +5170,7 @@
     "page": 34,
     "subject": "国語",
     "category": "漢字",
-    "question": "なかむつまじい（親しく仲がよい）",
+    "question": "なかむつまじい（なかを漢字で）",
     "answer": "仲むつまじい（仲睦まじい）",
     "note": "",
     "numeric": false
@@ -5680,8 +5680,8 @@
     "page": 36,
     "subject": "社会",
     "category": "公民",
-    "question": "500ドルの商品は1ドル200円のとき何円？",
-    "answer": "100000",
+    "question": "円安のとき得をするのは輸出・輸入どっち？",
+    "answer": "輸出",
     "note": "",
     "numeric": true
   },
